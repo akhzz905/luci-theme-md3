@@ -17,12 +17,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - openwrt_ver: '25.12-SNAPSHOT'
+          - openwrt_ver: '25.12.6'
             pkg_format: apk
-            sdk_url: 'https://downloads.openwrt.org/releases/25.12-SNAPSHOT/targets/x86/64'
-          - openwrt_ver: '24.10-SNAPSHOT'
+            sdk_path: 'releases/25.12.6/targets/x86/64'
+          - openwrt_ver: '24.10.8'
             pkg_format: ipk
-            sdk_url: 'https://downloads.openwrt.org/releases/24.10-SNAPSHOT/targets/x86/64'
+            sdk_path: 'releases/24.10.8/targets/x86/64'
 
     steps:
       - name: Checkout repository
@@ -35,19 +35,49 @@ jobs:
 
       - name: Download and extract OpenWrt SDK
         env:
-          SDK_URL: ${{ matrix.sdk_url }}
+          SDK_PATH: ${{ matrix.sdk_path }}
         run: |
           mkdir -p "$RUNNER_TEMP/sdk"
           cd "$RUNNER_TEMP/sdk"
-          curl -fsSL "$SDK_URL/sha256sums" -o sha256sums
-          SDK_ARCHIVE=$(grep -oE 'openwrt-sdk-[^ ]+\.tar\.zst' sha256sums | head -n 1)
-          if [ -z "$SDK_ARCHIVE" ]; then
-            echo "Failed to locate OpenWrt SDK archive in $SDK_URL/sha256sums"
+
+          CURL_OPTS=(--http1.1 -4 -fsSL --connect-timeout 20 --max-time 300 --retry 3 --retry-delay 3 --retry-all-errors)
+          MIRRORS=(
+            "https://downloads.openwrt.org"
+            "https://mirror.init7.net/openwrt"
+            "https://ftp.fau.de/openwrt"
+          )
+
+          DOWNLOADED=0
+          for BASE in "${MIRRORS[@]}"; do
+            SDK_URL="${BASE}/${SDK_PATH}"
+            echo "Trying mirror: $SDK_URL"
+            if ! curl "${CURL_OPTS[@]}" "$SDK_URL/sha256sums" -o sha256sums; then
+              echo "Mirror failed on sha256sums: $BASE"
+              continue
+            fi
+
+            SDK_ARCHIVE=$(grep -oE 'openwrt-sdk-[^ ]+\.tar\.zst' sha256sums | head -n 1)
+            if [ -z "$SDK_ARCHIVE" ]; then
+              echo "SDK archive not found in sha256sums from $BASE"
+              continue
+            fi
+
+            echo "Downloading $SDK_ARCHIVE from $BASE ..."
+            if curl "${CURL_OPTS[@]}" "$SDK_URL/$SDK_ARCHIVE" -o "$SDK_ARCHIVE" && \
+               sha256sum --check sha256sums --ignore-missing; then
+              DOWNLOADED=1
+              break
+            fi
+
+            echo "Download or checksum failed from $BASE, trying next mirror..."
+            rm -f "$SDK_ARCHIVE"
+          done
+
+          if [ "$DOWNLOADED" -ne 1 ]; then
+            echo "Failed to download OpenWrt SDK from all mirrors."
             exit 1
           fi
-          echo "Downloading $SDK_ARCHIVE ..."
-          curl -fsSL "$SDK_URL/$SDK_ARCHIVE" -o "$SDK_ARCHIVE"
-          sha256sum --check sha256sums --ignore-missing
+
           tar --zstd -xf "$SDK_ARCHIVE"
           SDK_DIR=$(find "$RUNNER_TEMP/sdk" -maxdepth 1 -mindepth 1 -type d -name 'openwrt-sdk-*' | head -n 1)
           echo "SDK_DIR=$SDK_DIR" >> "$GITHUB_ENV"
