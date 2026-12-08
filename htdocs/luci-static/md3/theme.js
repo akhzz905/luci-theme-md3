@@ -245,11 +245,52 @@
     window.addEventListener('resize', wrapWideTables);
   }
 
+  function initTooltipViewportGuard() {
+    document.addEventListener('tooltip-open', function (ev) {
+      var tip = ev.target;
+      if (!tip || !tip.classList || !tip.classList.contains('cbi-tooltip')) return;
+      var margin = 16;
+      var tipRect = tip.getBoundingClientRect();
+      if (tipRect.right > window.innerWidth - margin) {
+        var target = ev.detail && ev.detail.target;
+        var tRect = target && target.getBoundingClientRect ? target.getBoundingClientRect() : null;
+        var desiredLeft = tRect
+          ? (window.scrollX + tRect.right - tip.offsetWidth)
+          : (window.scrollX + window.innerWidth - tip.offsetWidth - margin);
+        var maxLeft = window.scrollX + window.innerWidth - tip.offsetWidth - margin;
+        var clampedLeft = Math.max(window.scrollX + margin, Math.min(desiredLeft, maxLeft));
+        tip.style.left = clampedLeft + 'px';
+      }
+    });
+
+    document.addEventListener('mouseover', function (ev) {
+      var container = ev.target && ev.target.closest ? ev.target.closest('.cbi-tooltip-container') : null;
+      if (!container) return;
+      var tip = container.querySelector(':scope > .cbi-tooltip');
+      if (!tip || !tip.textContent.trim()) return;
+
+      tip.classList.remove('md3-tooltip-right', 'md3-tooltip-top');
+
+      var cRect = container.getBoundingClientRect();
+      var tipW = tip.offsetWidth;
+      var tipH = tip.offsetHeight;
+      var margin = 16;
+
+      if (cRect.left + tipW > window.innerWidth - margin && cRect.right - tipW >= margin) {
+        tip.classList.add('md3-tooltip-right');
+      }
+      if (cRect.bottom + tipH + 8 > window.innerHeight - margin && cRect.top - tipH - 8 >= margin) {
+        tip.classList.add('md3-tooltip-top');
+      }
+    });
+  }
+
   function init() {
     initThemeControls();
     initDrawer();
     initScrollTopbar();
     initTableOverflowGuard();
+    initTooltipViewportGuard();
   }
 
   if (document.readyState === 'loading') {
