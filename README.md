@@ -60,13 +60,13 @@ make package/luci-theme-md3/compile V=s
 ### OpenWrt 25.12+（`apk`）
 
 ```sh
-apk add --allow-untrusted /tmp/luci-theme-md3-*.apk
+apk add --allow-untrusted luci-theme-md3-*.apk
 ```
 
 ### OpenWrt 24.10（`opkg`）
 
 ```sh
-opkg install /tmp/luci-theme-md3_*.ipk
+opkg install luci-theme-md3_*.ipk
 ```
 
 ### 启用主题
