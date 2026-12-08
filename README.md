@@ -1,5 +1,7 @@
 # luci-theme-md3
 
+中文 | [English](README_EN.md)
+
 一款面向现代 OpenWrt LuCI 的 **Material Design 3 (MD3)** 主题。
 
 ## 兼容性说明
