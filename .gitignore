@@ -1,0 +1,14 @@
+# Build artifacts (publish .apk / .ipk via GitHub Releases)
+release/
+*.apk
+*.ipk
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+*~
+.vscode/
+.idea/

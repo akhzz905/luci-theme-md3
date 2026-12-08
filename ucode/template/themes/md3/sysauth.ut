@@ -1,0 +1,54 @@
+{#
+ Copyright 2026 luci-theme-md3 contributors
+ Licensed to the public under the MIT License.
+-#}
+
+{%
+	const boardinfo = ubus.call('system', 'board');
+	const hostname = striptags(boardinfo?.hostname ?? 'OpenWrt');
+-%}
+
+{% include('header', { blank_page: true, is_login: true }) %}
+
+<div class="md3-login-toolbar">
+	<button type="button" class="md3-icon-btn" id="md3-theme-toggle" title="{{ _('Switch theme mode') }}" aria-label="{{ _('Switch theme mode') }}"></button>
+</div>
+
+<div class="md3-login-card">
+	<div class="md3-login-header">
+		<div class="md3-login-badge" aria-hidden="true">
+			<svg viewBox="0 0 48 48">
+				<path d="M24 11C16.82 11 11 16.82 11 24C11 31.18 16.82 37 24 37C31.18 37 37 31.18 37 24" opacity="0.55"/>
+				<path d="M24 17C20.13 17 17 20.13 17 24C17 27.87 20.13 31 24 31C27.87 31 31 27.87 31 24"/>
+				<circle cx="24" cy="24" r="3" fill="currentColor" stroke="none"/>
+				<circle cx="34.5" cy="13.5" r="2.4" fill="currentColor" stroke="none" opacity="0.75"/>
+			</svg>
+		</div>
+		<h1 class="md3-login-title">{{ hostname }}</h1>
+		<p class="md3-login-subtitle">{{ _('Authorization Required') }}</p>
+	</div>
+
+	{% if (fuser): %}
+	<div class="alert-message error" role="alert">
+		{{ _('Invalid username and/or password! Please try again.') }}
+	</div>
+	{% endif %}
+
+	<form method="post">
+		<div class="md3-login-field">
+			<label for="luci_username">{{ _('Username') }}</label>
+			<input name="luci_username" id="luci_username" type="text" autocomplete="username" value="{{ entityencode(duser ?? 'root', true) }}">
+		</div>
+		<div class="md3-login-field">
+			<label for="luci_password">{{ _('Password') }}</label>
+			<input name="luci_password" id="luci_password" type="password" autocomplete="current-password" autofocus>
+		</div>
+		<button type="submit" class="btn cbi-button-positive important md3-login-submit">{{ _('Log in') }}</button>
+	</form>
+
+	<div class="md3-login-footer">
+		{{ version.distname }} {{ version.distversion }} &middot; Material Design 3
+	</div>
+</div>
+
+{% include('footer', { blank_page: true, is_login: true }) %}

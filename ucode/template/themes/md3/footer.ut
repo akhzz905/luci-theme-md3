@@ -1,0 +1,28 @@
+{#
+ Copyright 2026 luci-theme-md3 contributors
+ Licensed to the public under the MIT License.
+-#}
+
+		{% if (!blank_page): %}
+				</main>
+				<footer class="md3-footer">
+					<span>
+						Powered by
+						<a href="https://github.com/openwrt/luci" target="_blank" rel="noreferrer">
+							{{ version.luciname }} ({{ version.luciversion }})</a>
+						/
+						<a href="{{ entityencode(version.disturl ?? '#', true) }}" target="_blank" rel="noreferrer">
+							{{ version.distname }} {{ version.distversion }} ({{ version.distrevision }})</a>
+						{% if (lua_active): %}
+							/ {{ _('Lua compatibility mode active') }}
+						{% endif %}
+					</span>
+					<ul class="breadcrumb" id="modemenu" style="display:none"></ul>
+				</footer>
+			</div>
+		</div>
+		<script>L.require('menu-md3')</script>
+		{% endif %}
+		<script src="{{ media }}/theme.js?v={{ version.luciversion }}"></script>
+	</body>
+</html>

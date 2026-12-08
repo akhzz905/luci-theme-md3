@@ -1,0 +1,19 @@
+# Enforce LF line endings across all text files for Linux / OpenWrt builds
+* text=auto eol=lf
+
+Makefile text eol=lf
+*.ut text eol=lf
+*.css text eol=lf
+*.js text eol=lf
+*.sh text eol=lf
+*.md text eol=lf
+root/etc/uci-defaults/* text eol=lf
+
+# Binary files
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.ico binary
+*.apk binary
+*.ipk binary

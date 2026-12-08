@@ -1,0 +1,120 @@
+name: Build OpenWrt Packages
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build (${{ matrix.pkg_format }} / OpenWrt ${{ matrix.openwrt_ver }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - openwrt_ver: '25.12-SNAPSHOT'
+            pkg_format: apk
+            sdk_url: 'https://downloads.openwrt.org/releases/25.12-SNAPSHOT/targets/x86/64'
+          - openwrt_ver: '24.10-SNAPSHOT'
+            pkg_format: ipk
+            sdk_url: 'https://downloads.openwrt.org/releases/24.10-SNAPSHOT/targets/x86/64'
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install host dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends zstd rsync file gawk
+
+      - name: Download and extract OpenWrt SDK
+        env:
+          SDK_URL: ${{ matrix.sdk_url }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/sdk"
+          cd "$RUNNER_TEMP/sdk"
+          curl -fsSL "$SDK_URL/sha256sums" -o sha256sums
+          SDK_ARCHIVE=$(grep -oE 'openwrt-sdk-[^ ]+\.tar\.zst' sha256sums | head -n 1)
+          if [ -z "$SDK_ARCHIVE" ]; then
+            echo "Failed to locate OpenWrt SDK archive in $SDK_URL/sha256sums"
+            exit 1
+          fi
+          echo "Downloading $SDK_ARCHIVE ..."
+          curl -fsSL "$SDK_URL/$SDK_ARCHIVE" -o "$SDK_ARCHIVE"
+          sha256sum --check sha256sums --ignore-missing
+          tar --zstd -xf "$SDK_ARCHIVE"
+          SDK_DIR=$(find "$RUNNER_TEMP/sdk" -maxdepth 1 -mindepth 1 -type d -name 'openwrt-sdk-*' | head -n 1)
+          echo "SDK_DIR=$SDK_DIR" >> "$GITHUB_ENV"
+
+      - name: Prepare package and LuCI feed
+        run: |
+          cd "$SDK_DIR"
+          ./scripts/feeds update luci
+          ./scripts/feeds install luci-base
+          mkdir -p package/luci-theme-md3
+          rsync -a \
+            --exclude='.git' \
+            --exclude='.github' \
+            --exclude='release' \
+            --exclude='docs' \
+            --exclude='MD3_AUDIT_REPORT.md' \
+            "$GITHUB_WORKSPACE/" package/luci-theme-md3/
+          echo 'CONFIG_PACKAGE_luci-theme-md3=m' >> .config
+          make defconfig
+
+      - name: Compile luci-theme-md3
+        run: |
+          cd "$SDK_DIR"
+          make package/luci-theme-md3/compile V=s
+
+      - name: Collect build artifacts
+        env:
+          PKG_FORMAT: ${{ matrix.pkg_format }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/out"
+          find "$SDK_DIR/bin/packages" -type f -name "luci-theme-md3*.${PKG_FORMAT}" -exec cp -v {} "$RUNNER_TEMP/out/" \;
+          ls -la "$RUNNER_TEMP/out"
+          if [ -z "$(ls -A "$RUNNER_TEMP/out")" ]; then
+            echo "No .${PKG_FORMAT} package was produced."
+            exit 1
+          fi
+
+      - name: Upload package artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: luci-theme-md3-${{ matrix.pkg_format }}
+          path: ${{ runner.temp }}/out/*
+          if-no-files-found: error
+
+  release:
+    name: Create GitHub Release
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Download all built packages
+        uses: actions/download-artifact@v4
+        with:
+          path: ${{ runner.temp }}/release
+          merge-multiple: true
+
+      - name: Generate SHA256SUMS
+        run: |
+          cd "$RUNNER_TEMP/release"
+          sha256sum * > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: ${{ runner.temp }}/release/*

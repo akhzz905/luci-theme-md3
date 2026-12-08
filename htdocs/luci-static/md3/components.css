@@ -1,0 +1,759 @@
+/*
+ * luci-theme-md3 - MD3 Components (Buttons, Fields, Switches, Tabs, Cards, Tables, Dialogs, Alerts)
+ */
+
+/* === Headings === */
+h1, h2, h3, h4, h5, h6 {
+  color: var(--md-sys-color-on-surface);
+  margin-top: 0;
+}
+
+#maincontent > h2,
+.cbi-map > h2 {
+  font-size: var(--md-sys-typescale-headline-small-size);
+  line-height: var(--md-sys-typescale-headline-small-line);
+  font-weight: 400;
+  margin: 0 0 12px;
+}
+
+.cbi-map-descr,
+.cbi-section-descr {
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: var(--md-sys-typescale-body-medium-size);
+  line-height: var(--md-sys-typescale-body-medium-line);
+  margin-bottom: 20px;
+}
+
+.cbi-map {
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* === Cards (.cbi-section) — Borderless MD3 Tonal Card === */
+.cbi-section {
+  background-color: var(--md-sys-color-surface-container-low);
+  border: none;
+  border-radius: var(--md-sys-shape-corner-large);
+  padding: 24px;
+  margin-bottom: 24px;
+  max-width: 100%;
+  transition: background-color var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard);
+}
+
+.cbi-section > h3,
+.cbi-section > legend {
+  font-size: 1.0625rem;
+  line-height: 1.5rem;
+  font-weight: 500;
+  letter-spacing: 0.1px;
+  color: var(--md-sys-color-on-surface);
+  margin: 0 0 16px;
+  padding: 0;
+  border: none;
+}
+
+fieldset.cbi-section > legend {
+  float: left;
+  width: 100%;
+}
+
+fieldset.cbi-section > legend + * {
+  clear: both;
+}
+
+/* Nested sections inside cards */
+.cbi-section .cbi-section {
+  background-color: var(--md-sys-color-surface-container);
+  border-radius: var(--md-sys-shape-corner-medium);
+  padding: 18px;
+}
+
+/* === Buttons === */
+.btn,
+button,
+:where(input[type="button"], input[type="submit"], input[type="reset"]),
+.cbi-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 24px;
+  border: 1px solid var(--md-sys-color-outline);
+  border-radius: var(--md-sys-shape-corner-full);
+  background-color: transparent;
+  color: var(--md-sys-color-primary);
+  font-family: var(--md-sys-typescale-font-plain);
+  font-size: var(--md-sys-typescale-label-large-size);
+  line-height: var(--md-sys-typescale-label-large-line);
+  font-weight: var(--md-sys-typescale-label-large-weight);
+  letter-spacing: var(--md-sys-typescale-label-large-tracking);
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
+  vertical-align: middle;
+  transition: background-color var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard),
+              border-color var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard),
+              box-shadow var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard);
+}
+
+.btn:hover,
+button:hover,
+.cbi-button:hover {
+  text-decoration: none;
+  background-color: color-mix(in srgb, var(--md-sys-color-primary) var(--md-sys-state-hover-opacity), transparent);
+}
+
+.btn:focus-visible,
+button:focus-visible,
+.cbi-button:focus-visible {
+  outline: 2px solid var(--md-sys-color-primary);
+  outline-offset: 2px;
+}
+
+.btn:active,
+button:active,
+.cbi-button:active {
+  background-color: color-mix(in srgb, var(--md-sys-color-primary) var(--md-sys-state-pressed-opacity), transparent);
+}
+
+.btn[disabled],
+button:disabled,
+.cbi-button[disabled] {
+  cursor: not-allowed;
+  pointer-events: none;
+  background-color: color-mix(in srgb, var(--md-sys-color-on-surface) 12%, transparent);
+  color: color-mix(in srgb, var(--md-sys-color-on-surface) 38%, transparent);
+  border-color: transparent;
+  box-shadow: var(--md-sys-elevation-level0);
+}
+
+/* Primary Filled Button */
+.cbi-button-apply,
+.cbi-button-positive,
+.btn.primary,
+.btn-primary,
+button.important,
+.cbi-button.important {
+  background-color: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
+  border-color: transparent;
+}
+
+.cbi-button-apply:hover,
+.cbi-button-positive:hover,
+.btn.primary:hover,
+.btn-primary:hover,
+button.important:hover,
+.cbi-button.important:hover {
+  background-color: color-mix(in srgb, var(--md-sys-color-on-primary) var(--md-sys-state-hover-opacity), var(--md-sys-color-primary));
+  box-shadow: var(--md-sys-elevation-level1);
+}
+
+.cbi-button-apply:active,
+.cbi-button-positive:active,
+.btn.primary:active,
+.btn-primary:active,
+button.important:active,
+.cbi-button.important:active {
+  background-color: color-mix(in srgb, var(--md-sys-color-on-primary) var(--md-sys-state-pressed-opacity), var(--md-sys-color-primary));
+  box-shadow: var(--md-sys-elevation-level0);
+}
+
+/* Filled Tonal Button (Secondary Actions: Save, Add, Edit, Action) */
+.cbi-button-save,
+.cbi-button-add,
+.cbi-button-edit,
+.cbi-button-action,
+.cbi-button-reload,
+.cbi-button-find {
+  background-color: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+  border-color: transparent;
+}
+
+.cbi-button-save:hover,
+.cbi-button-add:hover,
+.cbi-button-edit:hover,
+.cbi-button-action:hover,
+.cbi-button-reload:hover,
+.cbi-button-find:hover {
+  background-color: color-mix(in srgb, var(--md-sys-color-on-secondary-container) var(--md-sys-state-hover-opacity), var(--md-sys-color-secondary-container));
+}
+
+.cbi-button-save:active,
+.cbi-button-add:active,
+.cbi-button-edit:active,
+.cbi-button-action:active,
+.cbi-button-reload:active,
+.cbi-button-find:active {
+  background-color: color-mix(in srgb, var(--md-sys-color-on-secondary-container) var(--md-sys-state-pressed-opacity), var(--md-sys-color-secondary-container));
+}
+
+/* MD3 Text Button (Low-noise utility / neutral actions) */
+.cbi-button-neutral {
+  background-color: transparent;
+  color: var(--md-sys-color-on-surface-variant);
+  border-color: transparent;
+  padding: 0 14px;
+}
+
+.cbi-button-neutral:hover {
+  background-color: color-mix(in srgb, var(--md-sys-color-on-surface) var(--md-sys-state-hover-opacity), transparent);
+  color: var(--md-sys-color-on-surface);
+}
+
+.cbi-button-neutral:active {
+  background-color: color-mix(in srgb, var(--md-sys-color-on-surface) var(--md-sys-state-pressed-opacity), transparent);
+  color: var(--md-sys-color-on-surface);
+}
+
+.cbi-button-neutral:disabled,
+.cbi-button-neutral[disabled] {
+  background-color: transparent;
+}
+
+/* Danger / Error Button (Remove, Reset, Delete, Reboot) */
+.cbi-button-remove,
+.cbi-button-reset,
+.cbi-button-negative,
+.btn.danger {
+  background-color: var(--md-sys-color-error-container);
+  color: var(--md-sys-color-on-error-container);
+  border-color: transparent;
+}
+
+.cbi-button-remove:hover,
+.cbi-button-reset:hover,
+.cbi-button-negative:hover,
+.btn.danger:hover {
+  background-color: color-mix(in srgb, var(--md-sys-color-on-error-container) var(--md-sys-state-hover-opacity), var(--md-sys-color-error-container));
+}
+
+.cbi-button-remove:active,
+.cbi-button-reset:active,
+.cbi-button-negative:active,
+.btn.danger:active {
+  background-color: color-mix(in srgb, var(--md-sys-color-on-error-container) var(--md-sys-state-pressed-opacity), var(--md-sys-color-error-container));
+}
+
+/* Compact buttons inside tables */
+.table .btn,
+.table button,
+.table .cbi-button {
+  min-height: 32px;
+  padding: 0 14px;
+  font-size: var(--md-sys-typescale-label-medium-size);
+}
+
+/* === Outlined Text Fields & Selects === */
+input[type="text"],
+input[type="password"],
+input[type="email"],
+input[type="number"],
+input[type="url"],
+input[type="search"],
+select,
+textarea,
+.cbi-input-text,
+.cbi-input-password,
+.cbi-input-select,
+.cbi-input-textarea,
+.cbi-dropdown {
+  min-height: 40px;
+  padding: 8px 12px;
+  background-color: var(--md-sys-color-surface-container-lowest);
+  color: var(--md-sys-color-on-surface);
+  border: 1px solid var(--md-sys-color-outline);
+  border-radius: var(--md-sys-shape-corner-small);
+  font-family: var(--md-sys-typescale-font-plain);
+  font-size: var(--md-sys-typescale-body-medium-size);
+  line-height: var(--md-sys-typescale-body-medium-line);
+  transition: border-color var(--md-sys-motion-duration-short2) var(--md-sys-motion-easing-standard),
+              box-shadow var(--md-sys-motion-duration-short2) var(--md-sys-motion-easing-standard);
+  max-width: 100%;
+}
+
+textarea,
+.cbi-input-textarea,
+#syslog {
+  width: 100%;
+  min-height: 96px;
+  resize: vertical;
+  font-family: var(--md-sys-typescale-font-mono);
+}
+
+input[type="text"]:hover,
+input[type="password"]:hover,
+input[type="email"]:hover,
+input[type="number"]:hover,
+input[type="url"]:hover,
+input[type="search"]:hover,
+select:hover,
+textarea:hover,
+.cbi-dropdown:not(.btn):not(.cbi-button):hover {
+  border-color: var(--md-sys-color-on-surface);
+}
+
+input[type="text"]:focus,
+input[type="password"]:focus,
+input[type="email"]:focus,
+input[type="number"]:focus,
+input[type="url"]:focus,
+input[type="search"]:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--md-sys-color-primary);
+  box-shadow: 0 0 0 1px var(--md-sys-color-primary);
+}
+
+input:disabled,
+select:disabled,
+textarea:disabled {
+  cursor: not-allowed;
+  background-color: transparent;
+  border-color: color-mix(in srgb, var(--md-sys-color-on-surface) 12%, transparent);
+  color: color-mix(in srgb, var(--md-sys-color-on-surface) 38%, transparent);
+}
+
+.cbi-input-invalid,
+input.cbi-input-invalid {
+  border-color: var(--md-sys-color-error) !important;
+  box-shadow: 0 0 0 1px var(--md-sys-color-error);
+}
+
+/* === MD3 Checkbox & Switch === */
+input[type="checkbox"],
+input[type="radio"] {
+  accent-color: var(--md-sys-color-primary);
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+  vertical-align: middle;
+}
+
+/* MD3 Switch styling for LuCI CBI boolean checkboxes */
+.cbi-checkbox input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  position: relative;
+  width: 52px;
+  height: 32px;
+  border-radius: var(--md-sys-shape-corner-full);
+  background-color: var(--md-sys-color-surface-container-highest);
+  border: 2px solid var(--md-sys-color-outline);
+  cursor: pointer;
+  vertical-align: middle;
+  transition: background-color var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard),
+              border-color var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard);
+}
+
+.cbi-checkbox input[type="checkbox"]::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 6px;
+  width: 16px;
+  height: 16px;
+  border-radius: var(--md-sys-shape-corner-full);
+  background-color: var(--md-sys-color-outline);
+  transform: translateY(-50%);
+  transition: transform var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard),
+              width var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard),
+              height var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard),
+              background-color var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard),
+              box-shadow var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard);
+}
+
+.cbi-checkbox input[type="checkbox"]:hover:not(:disabled)::before {
+  background-color: var(--md-sys-color-on-surface-variant);
+  box-shadow: 0 0 0 12px color-mix(in srgb, var(--md-sys-color-on-surface) var(--md-sys-state-hover-opacity), transparent);
+}
+
+.cbi-checkbox input[type="checkbox"]:active:not(:disabled)::before {
+  width: 28px;
+  height: 28px;
+  left: 0;
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--md-sys-color-on-surface) var(--md-sys-state-pressed-opacity), transparent);
+}
+
+.cbi-checkbox input[type="checkbox"]:checked {
+  background-color: var(--md-sys-color-primary);
+  border-color: var(--md-sys-color-primary);
+}
+
+.cbi-checkbox input[type="checkbox"]:checked::before {
+  width: 24px;
+  height: 24px;
+  background-color: var(--md-sys-color-on-primary);
+  transform: translate(18px, -50%);
+}
+
+.cbi-checkbox input[type="checkbox"]:checked:hover:not(:disabled)::before {
+  background-color: var(--md-sys-color-primary-container);
+  box-shadow: 0 0 0 8px color-mix(in srgb, var(--md-sys-color-primary) var(--md-sys-state-hover-opacity), transparent);
+}
+
+.cbi-checkbox input[type="checkbox"]:checked:active:not(:disabled)::before {
+  width: 28px;
+  height: 28px;
+  transform: translate(16px, -50%);
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--md-sys-color-primary) var(--md-sys-state-pressed-opacity), transparent);
+}
+
+.cbi-checkbox input[type="checkbox"]:focus-visible {
+  outline: 2px solid var(--md-sys-color-primary);
+  outline-offset: 2px;
+}
+
+.cbi-checkbox input[type="checkbox"]:disabled {
+  cursor: not-allowed;
+  background-color: color-mix(in srgb, var(--md-sys-color-surface-container-highest) 12%, transparent);
+  border-color: color-mix(in srgb, var(--md-sys-color-on-surface) 12%, transparent);
+}
+
+.cbi-checkbox input[type="checkbox"]:disabled::before {
+  background-color: color-mix(in srgb, var(--md-sys-color-on-surface) 38%, transparent);
+}
+
+.cbi-checkbox input[type="checkbox"]:checked:disabled {
+  background-color: color-mix(in srgb, var(--md-sys-color-on-surface) 12%, transparent);
+  border-color: transparent;
+}
+
+.cbi-checkbox input[type="checkbox"]:checked:disabled::before {
+  background-color: var(--md-sys-color-surface);
+}
+
+/* === Primary Tabs (.tabs / #tabmenu) === */
+#tabmenu {
+  margin-bottom: 16px;
+}
+
+.tabs,
+.cbi-tabmenu {
+  display: flex;
+  flex-wrap: wrap;
+  list-style: none;
+  margin: 0 0 12px;
+  padding: 0;
+  border-bottom: 1px solid var(--md-sys-color-outline-variant);
+  gap: 4px;
+}
+
+.tabs > li,
+.cbi-tabmenu > li {
+  margin: 0;
+}
+
+.tabs > li > a,
+.cbi-tabmenu > li > a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  height: 48px;
+  padding: 0 16px;
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: var(--md-sys-typescale-title-small-size);
+  font-weight: var(--md-sys-typescale-title-small-weight);
+  letter-spacing: var(--md-sys-typescale-title-small-tracking);
+  text-decoration: none;
+  border-radius: var(--md-sys-shape-corner-small) var(--md-sys-shape-corner-small) 0 0;
+  transition: background-color var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard),
+              color var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard);
+}
+
+.tabs > li > a:hover,
+.cbi-tabmenu > li > a:hover {
+  text-decoration: none;
+  color: var(--md-sys-color-on-surface);
+  background-color: color-mix(in srgb, var(--md-sys-color-on-surface) var(--md-sys-state-hover-opacity), transparent);
+}
+
+.tabs > li.active > a,
+.cbi-tabmenu > li.cbi-tab > a {
+  color: var(--md-sys-color-primary);
+}
+
+.tabs > li.active > a::after,
+.cbi-tabmenu > li.cbi-tab > a::after {
+  content: "";
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 0;
+  height: 3px;
+  border-radius: 3px 3px 0 0;
+  background-color: var(--md-sys-color-primary);
+}
+
+/* === Tables (.table) === */
+.cbi-section-table,
+.table-wrapper {
+  overflow-x: auto;
+}
+
+.table {
+  display: table;
+  width: 100%;
+  border-collapse: collapse;
+  border-spacing: 0;
+  font-size: var(--md-sys-typescale-body-medium-size);
+}
+
+.tr {
+  display: table-row;
+  transition: background-color var(--md-sys-motion-duration-short2) var(--md-sys-motion-easing-standard);
+}
+
+.tr.table-titles,
+.tr.cbi-section-table-titles {
+  background-color: transparent;
+}
+
+.tr.table-titles > .th,
+.tr.cbi-section-table-titles > .th {
+  border-bottom: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 55%, transparent);
+}
+
+.tr:not(.table-titles):not(.cbi-section-table-titles):hover {
+  background-color: color-mix(in srgb, var(--md-sys-color-on-surface) 4%, transparent);
+}
+
+.th,
+.td {
+  display: table-cell;
+  padding: 10px 14px;
+  text-align: left;
+  vertical-align: middle;
+  border-bottom: none;
+}
+
+.cbi-section-table .tr:not(:last-child) > .td {
+  border-bottom: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 30%, transparent);
+}
+
+.th {
+  font-size: var(--md-sys-typescale-label-medium-size);
+  font-weight: 500;
+  color: var(--md-sys-color-on-surface-variant);
+  white-space: nowrap;
+}
+
+.td.cbi-section-actions {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.table .tr.placeholder > .td {
+  color: var(--md-sys-color-on-surface-variant);
+  white-space: nowrap;
+  text-align: center;
+  padding: 20px 14px;
+}
+
+div.table > .tr.placeholder {
+  display: table-caption;
+  caption-side: bottom;
+}
+
+div.table > .tr.placeholder > .td {
+  display: block;
+  width: 100%;
+}
+
+/* === Alerts (.alert-message) === */
+.alert-message {
+  padding: 16px 20px;
+  margin-bottom: 16px;
+  border-radius: var(--md-sys-shape-corner-large);
+  background-color: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+  border: 1px solid color-mix(in srgb, var(--md-sys-color-on-primary-container) 14%, transparent);
+}
+
+.alert-message h4 {
+  margin: 0 0 6px;
+  font-size: var(--md-sys-typescale-title-medium-size);
+  color: inherit;
+}
+
+.alert-message p {
+  margin: 0 0 8px;
+}
+
+.alert-message p:last-child {
+  margin-bottom: 0;
+}
+
+.alert-message.warning {
+  background-color: var(--md-sys-color-warning-container);
+  color: var(--md-sys-color-on-warning-container);
+  border-color: color-mix(in srgb, var(--md-sys-color-on-warning-container) 16%, transparent);
+}
+
+.alert-message.error,
+.alert-message.danger {
+  background-color: var(--md-sys-color-error-container);
+  color: var(--md-sys-color-on-error-container);
+  border-color: color-mix(in srgb, var(--md-sys-color-on-error-container) 16%, transparent);
+}
+
+.alert-message.success {
+  background-color: var(--md-sys-color-tertiary-container);
+  color: var(--md-sys-color-on-tertiary-container);
+}
+
+.alert-message .right {
+  margin-top: 10px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* === Dialogs (.modal) === */
+#modal_overlay {
+  position: fixed;
+  inset: 0;
+  background-color: color-mix(in srgb, var(--md-sys-color-scrim) 32%, transparent);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 1000;
+  overflow-y: auto;
+}
+
+body.modal-overlay-active #modal_overlay {
+  display: flex;
+}
+
+.modal {
+  width: fit-content;
+  min-width: min(92vw, 320px);
+  max-width: min(92vw, 560px);
+  max-height: 88vh;
+  overflow-y: auto;
+  background-color: var(--md-sys-color-surface-container-high);
+  color: var(--md-sys-color-on-surface);
+  border-radius: var(--md-sys-shape-corner-extra-large);
+  padding: 24px 28px;
+  box-shadow: var(--md-sys-elevation-level3);
+  animation: md3-dialog-in var(--md-sys-motion-duration-medium2) var(--md-sys-motion-easing-emphasized-decelerate);
+}
+
+.modal.cbi-modal,
+.modal:has(.cbi-section),
+.modal:has(.cbi-tabmenu),
+.modal:has(.table) {
+  width: 100%;
+  max-width: min(92vw, 760px);
+}
+
+.modal > h4:first-child {
+  margin: 0 0 16px;
+  font-size: var(--md-sys-typescale-headline-small-size);
+  line-height: var(--md-sys-typescale-headline-small-line);
+  font-weight: 400;
+  color: var(--md-sys-color-on-surface);
+}
+
+.modal .right,
+.modal .cbi-page-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+@keyframes md3-dialog-in {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* === Progress Bar & Badges (MD3 Standard 4px Linear Progress) === */
+.cbi-progressbar {
+  position: relative;
+  width: 100%;
+  min-width: 180px;
+  flex: 1 1 180px;
+  height: 26px;
+  background-color: transparent;
+  overflow: visible;
+}
+
+.cbi-progressbar::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 2px;
+  height: 4px;
+  background-color: var(--md-sys-color-secondary-container);
+  border-radius: var(--md-sys-shape-corner-full);
+}
+
+.cbi-progressbar > div {
+  position: absolute;
+  left: 0;
+  bottom: 2px;
+  height: 4px;
+  background-color: var(--md-sys-color-primary);
+  border-radius: var(--md-sys-shape-corner-full);
+  transition: width var(--md-sys-motion-duration-medium2) var(--md-sys-motion-easing-standard);
+}
+
+.cbi-progressbar::after {
+  content: attr(title);
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  font-family: var(--md-sys-typescale-font-plain);
+  font-size: var(--md-sys-typescale-body-small-size);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  color: var(--md-sys-color-on-surface-variant);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.label,
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 10px;
+  border-radius: var(--md-sys-shape-corner-full);
+  font-size: var(--md-sys-typescale-label-medium-size);
+  font-weight: var(--md-sys-typescale-label-medium-weight);
+  background-color: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+}
+
+.label.notice,
+.badge.success {
+  background-color: var(--md-sys-color-tertiary-container);
+  color: var(--md-sys-color-on-tertiary-container);
+}
+
+.label.warning {
+  background-color: var(--md-sys-color-warning-container);
+  color: var(--md-sys-color-on-warning-container);
+}
+
+.label.important,
+.badge.error {
+  background-color: var(--md-sys-color-error-container);
+  color: var(--md-sys-color-on-error-container);
+}

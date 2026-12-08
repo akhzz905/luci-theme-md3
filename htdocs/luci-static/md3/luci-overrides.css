@@ -1,0 +1,842 @@
+/*
+ * luci-theme-md3 - LuCI Native DOM & CBI Overrides
+ */
+
+/* === CBI Form Rows (.cbi-value) === */
+.cbi-value {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  padding: 14px 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 30%, transparent);
+  gap: 8px 20px;
+}
+
+.cbi-value:last-child {
+  border-bottom: none;
+}
+
+.cbi-value-title {
+  flex: 0 0 220px;
+  padding-top: 8px;
+  font-size: var(--md-sys-typescale-body-medium-size);
+  line-height: var(--md-sys-typescale-body-medium-line);
+  font-weight: 400;
+  color: var(--md-sys-color-on-surface);
+  text-align: left;
+}
+
+.cbi-value-field {
+  flex: 1 1 260px;
+  min-width: 0;
+}
+
+.cbi-value-description {
+  margin-top: 6px;
+  font-size: var(--md-sys-typescale-body-small-size);
+  line-height: var(--md-sys-typescale-body-small-line);
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.cbi-value-error .cbi-value-title {
+  color: var(--md-sys-color-error);
+}
+
+.cbi-section-error {
+  padding: 10px 14px;
+  margin-bottom: 12px;
+  border-radius: var(--md-sys-shape-corner-small);
+  background-color: var(--md-sys-color-error-container);
+  color: var(--md-sys-color-on-error-container);
+  font-size: var(--md-sys-typescale-body-small-size);
+}
+
+@media (max-width: 599px) {
+  .cbi-value {
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .cbi-value-title {
+    flex: none;
+    width: 100%;
+    padding-top: 0;
+  }
+
+  .cbi-value-field {
+    flex: none;
+    width: 100%;
+  }
+
+  .cbi-value-field > input[type="text"],
+  .cbi-value-field > input[type="password"],
+  .cbi-value-field > select,
+  .cbi-value-field > textarea {
+    width: 100%;
+  }
+}
+
+/* === LuCI Custom Dropdown (.cbi-dropdown) === */
+.cbi-dropdown {
+  position: relative;
+  display: inline-flex !important;
+  align-items: stretch;
+  min-width: 210px;
+  max-width: 400px;
+  min-height: 40px;
+  height: auto;
+  padding: 0 !important;
+  cursor: pointer;
+  user-select: none;
+}
+
+.cbi-value-field > .cbi-dropdown:not(.btn):not(.cbi-button),
+.td > .cbi-dropdown:not(.btn):not(.cbi-button) {
+  width: auto;
+  max-width: 100%;
+}
+
+.cbi-dropdown > ul {
+  list-style: none;
+  margin: 0 !important;
+  padding: 4px 8px 4px 12px;
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  overflow: hidden;
+}
+
+.cbi-dropdown > ul > li {
+  display: none;
+  align-items: center;
+  flex: 1 1 auto;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--md-sys-color-on-surface);
+}
+
+.cbi-dropdown:not([open])[empty] > ul {
+  flex: 0 0 0px;
+  width: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+.cbi-dropdown > ul > li[display],
+.cbi-dropdown:not([open]) > ul > li[selected]:not([unselectable]) {
+  display: inline-flex !important;
+}
+
+.cbi-dropdown:not(.btn):not(.cbi-button) > ul > li[placeholder] {
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.cbi-dropdown > ul > li > form {
+  display: none;
+  pointer-events: none;
+  margin: 0;
+  padding: 0;
+}
+
+.cbi-dropdown > ul > li .hide-close {
+  display: none;
+}
+
+.cbi-dropdown > ul > li .hide-open {
+  display: initial;
+}
+
+.cbi-dropdown > .more,
+.cbi-dropdown > .open {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 10px 0 4px;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.cbi-dropdown.btn > .open {
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.cbi-dropdown > .more {
+  display: none;
+  padding: 0 8px 0 12px;
+  justify-content: flex-start;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cbi-dropdown[multiple][more] > .more,
+.cbi-dropdown[multiple][empty] > .more,
+.cbi-dropdown[empty] > .more {
+  flex: 1 1 auto;
+  display: flex !important;
+}
+
+.cbi-dropdown[open] > ul.dropdown {
+  position: absolute;
+  left: 0;
+  min-width: 100%;
+  width: auto;
+  max-width: min(90vw, 480px);
+  max-height: min(280px, 45vh) !important;
+  overflow-y: auto;
+  padding: 6px;
+  background-color: var(--md-sys-color-surface-container);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-medium);
+  box-shadow: var(--md-sys-elevation-level2);
+  z-index: 1100;
+  display: block;
+}
+
+.cbi-dropdown[open] > ul.dropdown > li {
+  display: flex !important;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: var(--md-sys-shape-corner-small);
+  color: var(--md-sys-color-on-surface);
+  white-space: normal;
+  word-break: break-word;
+}
+
+.cbi-dropdown[open] > ul.dropdown > li .hide-close {
+  display: initial;
+}
+
+.cbi-dropdown[open] > ul.dropdown > li .hide-open {
+  display: none;
+}
+
+.cbi-dropdown[multiple][open] > ul.dropdown > li > form {
+  display: flex !important;
+  pointer-events: auto;
+  align-items: center;
+}
+
+.cbi-dropdown[open] > ul.dropdown > li:hover,
+.cbi-dropdown[open] > ul.dropdown > li[focus] {
+  background-color: color-mix(in srgb, var(--md-sys-color-on-surface) var(--md-sys-state-hover-opacity), transparent);
+}
+
+.cbi-dropdown[open] > ul.dropdown > li[selected] {
+  background-color: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+}
+
+/* Split action button dropdown (e.g. Save & Apply) */
+.cbi-dropdown.btn {
+  min-width: auto;
+  padding: 0 !important;
+  border-radius: var(--md-sys-shape-corner-full);
+}
+
+.cbi-dropdown.btn > ul {
+  padding: 0 4px 0 20px;
+}
+
+.cbi-dropdown.btn > .open {
+  padding: 0 14px 0 8px;
+  border-left: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+}
+
+.cbi-dropdown.btn:not([open]).important > ul > li[selected],
+.cbi-dropdown.btn:not([open]).cbi-button-apply > ul > li[selected],
+.cbi-dropdown.btn:not([open]).cbi-button-positive > ul > li[selected],
+.cbi-dropdown.btn.important > .open,
+.cbi-dropdown.btn.cbi-button-apply > .open,
+.cbi-dropdown.btn.cbi-button-positive > .open {
+  color: var(--md-sys-color-on-primary);
+}
+
+.cbi-page-actions .cbi-dropdown[open] > ul.dropdown {
+  top: auto !important;
+  bottom: calc(100% + 4px) !important;
+  right: 0 !important;
+  left: auto !important;
+}
+
+/* === Dynamic List (.cbi-dynlist) === */
+.cbi-dynlist {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: 460px;
+}
+
+.cbi-dynlist > .item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 12px;
+  background-color: var(--md-sys-color-surface-container);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-small);
+  cursor: pointer;
+}
+
+.cbi-dynlist > .add-item {
+  display: flex;
+  gap: 8px;
+}
+
+.cbi-dynlist > .add-item > input {
+  flex: 1;
+}
+
+/* === Page Actions (.cbi-page-actions) === */
+.cbi-page-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 20px;
+  padding: 16px 0;
+}
+
+.cbi-page-actions .cbi-button-save {
+  order: 2;
+}
+
+.cbi-page-actions .cbi-button-apply {
+  order: 3;
+}
+
+/* === Interface Boxes (.ifacebox) === */
+.ifacebox {
+  display: inline-flex;
+  flex-direction: column;
+  min-width: 112px;
+  margin: 4px 8px 4px 0;
+  border: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 55%, transparent);
+  border-radius: var(--md-sys-shape-corner-medium);
+  background-color: var(--md-sys-color-surface-container-lowest);
+  vertical-align: top;
+}
+
+.ifacebox-head {
+  padding: 6px 10px;
+  background-color: var(--md-sys-color-surface-container);
+  border-bottom: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 45%, transparent);
+  border-radius: calc(var(--md-sys-shape-corner-medium) - 1px) calc(var(--md-sys-shape-corner-medium) - 1px) 0 0;
+  font-size: var(--md-sys-typescale-label-medium-size);
+  font-weight: 500;
+  text-align: center;
+}
+
+/* Secondary ifacebox-head (e.g. port status zone bar in middle of card) */
+.ifacebox-body + .ifacebox-head {
+  border-radius: 0;
+  border-top: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 35%, transparent);
+  background-color: transparent;
+  padding: 5px 8px;
+  justify-content: center;
+}
+
+.ifacebox-head.active {
+  background-color: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+}
+
+.ifacebox-body {
+  padding: 10px 12px 12px;
+  font-size: var(--md-sys-typescale-body-small-size);
+  font-family: var(--md-sys-typescale-font-plain);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  white-space: normal;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.network-status-table .ifacebox-body {
+  align-items: flex-start;
+  text-align: left;
+  padding: 10px 12px 14px;
+}
+
+.ifacebox img {
+  width: 24px;
+  height: 24px;
+  margin: 0 auto;
+}
+
+.ifacebadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: var(--md-sys-shape-corner-small);
+  background-color: var(--md-sys-color-surface-container);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  font-size: var(--md-sys-typescale-label-medium-size);
+}
+
+/* === Status Overview Grid & Cards === */
+.cbi-section > .table {
+  margin-top: 4px;
+}
+
+.cbi-section .td:first-child {
+  font-weight: 400;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+/* De-noise Overview section hide/show button (label / label.notice) */
+.cbi-section > h3 .btn,
+.cbi-section > h3 button,
+.cbi-section > .cbi-button-action.hide,
+.cbi-section > .right > .btn,
+[data-page="admin-status-overview"] .cbi-section .label,
+[data-page="admin-status-overview"] .cbi-section .label.notice,
+[data-page=""] .cbi-section .label,
+[data-page=""] .cbi-section .label.notice {
+  background-color: transparent;
+  border-color: transparent;
+  color: var(--md-sys-color-on-surface-variant);
+  font-weight: 400;
+  min-height: 28px;
+  padding: 4px 12px;
+  cursor: pointer;
+  transition: background-color var(--md-sys-motion-duration-short2) var(--md-sys-motion-easing-standard),
+              color var(--md-sys-motion-duration-short2) var(--md-sys-motion-easing-standard);
+}
+
+.cbi-section > h3 .btn:hover,
+.cbi-section > h3 button:hover,
+.cbi-section > .right > .btn:hover,
+[data-page="admin-status-overview"] .cbi-section .label:hover,
+[data-page="admin-status-overview"] .cbi-section .label.notice:hover,
+[data-page=""] .cbi-section .label:hover,
+[data-page=""] .cbi-section .label.notice:hover {
+  background-color: color-mix(in srgb, var(--md-sys-color-on-surface) var(--md-sys-state-hover-opacity), transparent);
+  color: var(--md-sys-color-on-surface);
+}
+
+/* Package Manager (.controls) inline input + action button alignment */
+#maincontent .controls > div:not(.pager) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  padding: 6px 8px;
+}
+
+#maincontent .controls > div:not(.pager) > label {
+  flex: 1 0 100% !important;
+  min-width: 0 !important;
+  margin-bottom: 2px;
+}
+
+#maincontent .controls .control-group {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+}
+
+#maincontent .controls .control-group > input[type="text"] {
+  flex: 1 1 0 !important;
+  min-width: 0 !important;
+  width: 0 !important;
+}
+
+#maincontent .controls .control-group > .btn,
+#maincontent .controls .control-group > button {
+  flex: 0 0 auto !important;
+  padding: 0 16px;
+  white-space: nowrap;
+}
+
+#maincontent .controls > .pager {
+  flex: 1 0 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+#maincontent .controls > .pager > .btn,
+#maincontent .controls > .pager > button {
+  flex: 0 0 auto !important;
+  min-width: 48px;
+  padding: 0 16px;
+}
+
+/* === Realtime Graphs (MD3 Surface & High-Contrast SVG Axes) === */
+.cbi-section div:has(> svg[width="100%"]),
+[data-page^="admin-status-realtime"] div:has(> svg[width="100%"]) {
+  background-color: var(--md-sys-color-surface-container-lowest) !important;
+  border-color: var(--md-sys-color-outline-variant) !important;
+  border-radius: var(--md-sys-shape-corner-medium);
+  overflow: hidden;
+}
+
+:root[data-theme="dark"] .cbi-section div:has(> svg[width="100%"]),
+:root[data-theme="dark"] [data-page^="admin-status-realtime"] div:has(> svg[width="100%"]) {
+  background-color: var(--md-sys-color-surface-container) !important;
+}
+
+#maincontent svg[width="100%"] text {
+  fill: var(--md-sys-color-on-surface-variant) !important;
+  text-shadow: none !important;
+  font-family: var(--md-sys-typescale-font-plain) !important;
+}
+
+#maincontent svg[width="100%"] line {
+  stroke: var(--md-sys-color-outline-variant) !important;
+  stroke-width: 1 !important;
+  stroke-dasharray: 3 3;
+}
+
+/* === UCI Changes Diff === */
+.uci-change-list {
+  font-family: var(--md-sys-typescale-font-mono);
+  font-size: var(--md-sys-typescale-body-small-size);
+  background-color: var(--md-sys-color-surface-container);
+  padding: 12px;
+  border-radius: var(--md-sys-shape-corner-small);
+  overflow-x: auto;
+}
+
+.uci-change-list ins {
+  background-color: var(--md-sys-color-tertiary-container);
+  color: var(--md-sys-color-on-tertiary-container);
+  text-decoration: none;
+  display: block;
+  padding: 2px 6px;
+}
+
+.uci-change-list del {
+  background-color: var(--md-sys-color-error-container);
+  color: var(--md-sys-color-on-error-container);
+  text-decoration: none;
+  display: block;
+  padding: 2px 6px;
+}
+
+/* === Spinner === */
+.spinning {
+  position: relative;
+  padding-left: 28px;
+  min-height: 24px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.spinning:not(.btn):not(button):not(.cbi-button):not(.modal) {
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.spinning::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 18px;
+  height: 18px;
+  margin-top: -9px;
+  border: 2.5px solid var(--md-sys-color-outline-variant);
+  border-top-color: var(--md-sys-color-primary);
+  border-radius: 50%;
+  animation: md3-spin 0.8s linear infinite;
+}
+
+.modal.spinning {
+  display: flex;
+  align-items: center;
+  min-width: auto;
+  padding: 20px 28px 20px 54px;
+  color: var(--md-sys-color-on-surface);
+}
+
+.modal.spinning::before {
+  left: 24px;
+}
+
+.modal.spinning > p {
+  margin: 0;
+}
+
+.btn.spinning,
+button.spinning,
+.cbi-button.spinning {
+  min-height: 40px;
+  padding-left: 38px;
+}
+
+.table .btn.spinning,
+.table button.spinning,
+.table .cbi-button.spinning {
+  min-height: 32px;
+}
+
+.cbi-dropdown.btn.spinning > ul {
+  padding-left: 38px;
+}
+
+.btn.spinning::before,
+button.spinning::before,
+.cbi-button.spinning::before {
+  left: 14px;
+  width: 14px;
+  height: 14px;
+  margin-top: -7px;
+  border-width: 2px;
+  border-color: color-mix(in srgb, currentColor 28%, transparent);
+  border-top-color: currentColor;
+}
+
+@keyframes md3-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* === Responsive Table Inputs & Scroll Wrapper === */
+.md3-table-scroll,
+.cbi-section-table,
+.table-wrapper {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.table .td input[type="text"],
+.table .td input[type="password"],
+.table .td input[type="number"],
+.table .td input[type="url"],
+.table .td input[type="search"],
+.table .td select,
+.table .td .cbi-dropdown:not(.btn):not(.cbi-button) {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+/* === Mobile Table & Scroll Containment === */
+@media (max-width: 720px) {
+  .cbi-section {
+    padding: 16px;
+    border-radius: var(--md-sys-shape-corner-medium);
+  }
+
+  .th,
+  .td {
+    padding: 10px 8px;
+  }
+
+  .cbi-progressbar {
+    min-width: 140px;
+    flex-basis: 140px;
+  }
+}
+
+/* === Utility Helpers === */
+.left { text-align: left; }
+.right { text-align: right; }
+.center { text-align: center; }
+.middle { vertical-align: middle; }
+.top { vertical-align: top; }
+.bottom { vertical-align: bottom; }
+.nowrap { white-space: nowrap; }
+.inline { display: inline-flex; align-items: center; gap: 8px; }
+.hidden, [hidden] { display: none !important; }
+
+/* === LuCI Button & Control Groups === */
+.button-row,
+.control-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.cbi-button-link {
+  border-color: transparent;
+  background-color: transparent;
+  color: var(--md-sys-color-primary);
+  padding: 0 12px;
+}
+
+.cbi-button-up,
+.cbi-button-down {
+  min-width: 32px;
+  min-height: 32px;
+  padding: 0 8px;
+  background-color: var(--md-sys-color-surface-container-high);
+  color: var(--md-sys-color-on-surface);
+  border-color: var(--md-sys-color-outline-variant);
+}
+
+/* === Section Create & Optionals === */
+.cbi-section-create {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--md-sys-color-outline-variant);
+}
+
+.cbi-optionals {
+  margin-top: 12px;
+  padding: 12px 16px;
+  background-color: var(--md-sys-color-surface-container);
+  border-radius: var(--md-sys-shape-corner-medium);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.cbi-section-table-descr {
+  font-size: var(--md-sys-typescale-body-small-size);
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+/* === LuCI Tab Panes ([data-tab-title]) === */
+[data-tab-title]:not([data-tab-active="true"]) {
+  display: none !important;
+}
+
+[data-tab-title][data-tab-active="true"] {
+  animation: md3-tab-fade-in var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard);
+}
+
+@keyframes md3-tab-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+[data-clickable] {
+  cursor: pointer;
+}
+
+/* === Firewall Zone Badges === */
+.zonebadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: var(--md-sys-shape-corner-small);
+  font-size: var(--md-sys-typescale-label-medium-size);
+  font-weight: 600;
+  color: #1A1B1F;
+  border: 1px solid color-mix(in srgb, var(--md-sys-color-outline) 40%, transparent);
+}
+
+:root[data-theme="dark"] .zonebadge[style*="--zone-color-rgb"] {
+  background-color: color-mix(in srgb, rgb(var(--zone-color-rgb)) 75%, #000) !important;
+}
+
+.zonebadge-empty {
+  background-color: var(--md-sys-color-surface-container);
+  color: var(--md-sys-color-on-surface-variant);
+  border-style: dashed;
+}
+
+.zone-forwards {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+/* === Tooltips (MD3 Rich Tooltip) === */
+.cbi-tooltip-container {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  cursor: help;
+}
+
+.cbi-tooltip {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: -10000px;
+  padding: 12px 16px;
+  border-radius: var(--md-sys-shape-corner-medium);
+  background-color: var(--md-sys-color-surface-container);
+  color: var(--md-sys-color-on-surface);
+  border: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 55%, transparent);
+  font-family: var(--md-sys-typescale-font-plain);
+  font-size: var(--md-sys-typescale-body-small-size);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.6;
+  white-space: pre;
+  text-align: left;
+  box-shadow: var(--md-sys-elevation-level2);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--md-sys-motion-duration-short2) var(--md-sys-motion-easing-standard);
+  z-index: 1000;
+}
+
+:root[data-theme="dark"] .cbi-tooltip {
+  background-color: var(--md-sys-color-surface-container-high);
+  border-color: color-mix(in srgb, var(--md-sys-color-outline-variant) 60%, transparent);
+}
+
+.cbi-tooltip-container:hover > .cbi-tooltip:not(:empty) {
+  left: 0;
+  opacity: 1;
+}
+
+/* === Drag & Drop Reordering === */
+.dragging {
+  opacity: 0.55;
+}
+
+.drag-over-above {
+  box-shadow: inset 0 2px 0 0 var(--md-sys-color-primary);
+}
+
+.drag-over-below {
+  box-shadow: inset 0 -2px 0 0 var(--md-sys-color-primary);
+}
+
+/* === Network Status Table & Filebrowser === */
+.network-status-table .ifacebox {
+  min-width: 140px;
+}
+
+.cbi-filebrowser {
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-medium);
+  background-color: var(--md-sys-color-surface-container-lowest);
+  padding: 12px;
+  max-height: 360px;
+  overflow-y: auto;
+}
+
+/* === UCI Dialog & Legend === */
+.uci-change-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 12px;
+  font-size: var(--md-sys-typescale-label-medium-size);
+}
+
+.uci-change-legend-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
