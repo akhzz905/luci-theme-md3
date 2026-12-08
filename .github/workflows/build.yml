@@ -86,7 +86,6 @@ jobs:
         run: |
           cd "$SDK_DIR"
           ./scripts/feeds update luci
-          ./scripts/feeds install luci-base
           mkdir -p package/luci-theme-md3
           rsync -a \
             --exclude='.git' \
@@ -95,7 +94,14 @@ jobs:
             --exclude='docs' \
             --exclude='MD3_AUDIT_REPORT.md' \
             "$GITHUB_WORKSPACE/" package/luci-theme-md3/
-          echo 'CONFIG_PACKAGE_luci-theme-md3=m' >> .config
+          cat > .config <<'EOF'
+          CONFIG_ALL_NONSHARED=n
+          CONFIG_ALL_KMODS=n
+          CONFIG_ALL=n
+          CONFIG_AUTOREMOVE=n
+          CONFIG_PACKAGE_luci-theme-md3=m
+          EOF
+          sed -i 's/^[[:space:]]*//' .config
           make defconfig
 
       - name: Compile luci-theme-md3
