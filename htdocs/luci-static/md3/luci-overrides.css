@@ -844,7 +844,9 @@ button.spinning::before,
 }
 
 .cbi-tooltip-container > .cbi-tooltip {
-  top: calc(100% + 8px);
+  position: fixed;
+  top: -10000px;
+  left: -10000px;
 }
 
 :root[data-theme="dark"] .cbi-tooltip {
@@ -853,6 +855,8 @@ button.spinning::before,
 }
 
 .cbi-tooltip-container:hover > .cbi-tooltip:not(:empty) {
+  position: absolute;
+  top: calc(100% + 8px);
   left: 0;
   right: auto;
   opacity: 1;
@@ -867,6 +871,15 @@ button.spinning::before,
 .cbi-tooltip-container:hover > .cbi-tooltip.md3-tooltip-top:not(:empty) {
   top: auto;
   bottom: calc(100% + 8px);
+}
+
+.cbi-tooltip-container:hover > .cbi-tooltip.md3-tooltip-fixed:not(:empty) {
+  position: fixed;
+  top: var(--md3-tip-top);
+  left: var(--md3-tip-left);
+  right: auto;
+  bottom: auto;
+  opacity: 1;
 }
 
 /* === Drag & Drop Reordering === */

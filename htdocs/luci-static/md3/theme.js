@@ -269,19 +269,30 @@
       var tip = container.querySelector(':scope > .cbi-tooltip');
       if (!tip || !tip.textContent.trim()) return;
 
-      tip.classList.remove('md3-tooltip-right', 'md3-tooltip-top');
-
       var cRect = container.getBoundingClientRect();
       var tipW = tip.offsetWidth;
       var tipH = tip.offsetHeight;
       var margin = 16;
+      var gap = 8;
 
-      if (cRect.left + tipW > window.innerWidth - margin && cRect.right - tipW >= margin) {
-        tip.classList.add('md3-tooltip-right');
+      var left = cRect.left;
+      if (left + tipW > window.innerWidth - margin) {
+        left = cRect.right - tipW;
       }
-      if (cRect.bottom + tipH + 8 > window.innerHeight - margin && cRect.top - tipH - 8 >= margin) {
-        tip.classList.add('md3-tooltip-top');
+      left = Math.max(margin, Math.min(left, window.innerWidth - tipW - margin));
+
+      var top = cRect.bottom + gap;
+      if (top + tipH > window.innerHeight - margin) {
+        if (cRect.top - tipH - gap >= margin) {
+          top = cRect.top - tipH - gap;
+        } else {
+          top = Math.max(margin, window.innerHeight - tipH - margin);
+        }
       }
+
+      tip.style.setProperty('--md3-tip-left', Math.round(left) + 'px');
+      tip.style.setProperty('--md3-tip-top', Math.round(top) + 'px');
+      tip.classList.add('md3-tooltip-fixed');
     });
   }
 
