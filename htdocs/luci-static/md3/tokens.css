@@ -250,6 +250,13 @@
   --md-sys-color-secondary-container: #CCE8E7;
   --md-sys-color-on-secondary-container: #051F1F;
   --md-sys-color-inverse-primary: #80D5D4;
+  --md-sys-color-surface: #F4FBF9;
+  --md-sys-color-surface-dim: #D5DBDA;
+  --md-sys-color-surface-bright: #F4FBF9;
+  --md-sys-color-surface-container-low: #EFF5F3;
+  --md-sys-color-surface-container: #E9EFED;
+  --md-sys-color-surface-container-high: #E3EAE8;
+  --md-sys-color-surface-container-highest: #DDE4E2;
 }
 :root[data-theme="dark"][data-theme-color="teal"] {
   --md-sys-color-primary: #80D5D4;
@@ -261,6 +268,14 @@
   --md-sys-color-secondary-container: #324B4B;
   --md-sys-color-on-secondary-container: #CCE8E7;
   --md-sys-color-inverse-primary: #006A6A;
+  --md-sys-color-surface: #0E1514;
+  --md-sys-color-surface-dim: #0E1514;
+  --md-sys-color-surface-bright: #343A39;
+  --md-sys-color-surface-container-lowest: #090F0F;
+  --md-sys-color-surface-container-low: #161D1C;
+  --md-sys-color-surface-container: #1A2120;
+  --md-sys-color-surface-container-high: #252B2A;
+  --md-sys-color-surface-container-highest: #2F3635;
 }
 
 /* Purple */
@@ -274,6 +289,13 @@
   --md-sys-color-secondary-container: #E8DEF8;
   --md-sys-color-on-secondary-container: #1D192B;
   --md-sys-color-inverse-primary: #D0BCFF;
+  --md-sys-color-surface: #FEF7FF;
+  --md-sys-color-surface-dim: #DED8E1;
+  --md-sys-color-surface-bright: #FEF7FF;
+  --md-sys-color-surface-container-low: #F7F2FA;
+  --md-sys-color-surface-container: #F3EDF7;
+  --md-sys-color-surface-container-high: #ECE6F0;
+  --md-sys-color-surface-container-highest: #E6E0E9;
 }
 :root[data-theme="dark"][data-theme-color="purple"] {
   --md-sys-color-primary: #D0BCFF;
@@ -285,6 +307,14 @@
   --md-sys-color-secondary-container: #4A4458;
   --md-sys-color-on-secondary-container: #E8DEF8;
   --md-sys-color-inverse-primary: #6750A4;
+  --md-sys-color-surface: #141218;
+  --md-sys-color-surface-dim: #141218;
+  --md-sys-color-surface-bright: #3B383E;
+  --md-sys-color-surface-container-lowest: #0F0D13;
+  --md-sys-color-surface-container-low: #1D1B20;
+  --md-sys-color-surface-container: #211F26;
+  --md-sys-color-surface-container-high: #2B2930;
+  --md-sys-color-surface-container-highest: #36343B;
 }
 
 /* Amber */
@@ -299,6 +329,7 @@
   --md-sys-color-on-secondary-container: #2B1707;
   --md-sys-color-inverse-primary: #FFB77C;
   --md-sys-color-surface: #FCF9F6;
+  --md-sys-color-surface-dim: #DFD8D1;
   --md-sys-color-surface-bright: #FCF9F6;
   --md-sys-color-surface-container-low: #F6F2ED;
   --md-sys-color-surface-container: #F0EBE5;
@@ -317,6 +348,8 @@
   --md-sys-color-inverse-primary: #AE4E00;
   --md-sys-color-surface: #161311;
   --md-sys-color-surface-dim: #161311;
+  --md-sys-color-surface-bright: #3D3834;
+  --md-sys-color-surface-container-lowest: #110E0C;
   --md-sys-color-surface-container-low: #1F1B18;
   --md-sys-color-surface-container: #24201C;
   --md-sys-color-surface-container-high: #2E2925;
