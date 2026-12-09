@@ -81,7 +81,7 @@
 								<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 1.5 1.5 0 0 0 1.5-1.5c0-.4-.15-.74-.39-1.01-.23-.26-.38-.61-.38-.99a1.5 1.5 0 0 1 1.5-1.5H16a5 5 0 0 0 5-5c0-4.42-4.03-8-9-8Z"/><circle cx="7.5" cy="11.5" r="1" fill="currentColor" stroke="none"/><circle cx="10.5" cy="7.5" r="1" fill="currentColor" stroke="none"/><circle cx="15" cy="7.5" r="1" fill="currentColor" stroke="none"/><circle cx="17" cy="11" r="1" fill="currentColor" stroke="none"/></svg>
 							</button>
 							<div class="md3-color-menu" id="md3-color-menu" role="menu">
-								<button type="button" class="md3-color-option" data-color="blue"><span class="md3-color-swatch" style="background:#3A5BA0"></span>{{ is_zh ? '经典蓝' : 'Material Blue' }}</button>
+								<button type="button" class="md3-color-option" data-color="blue"><span class="md3-color-swatch" style="background:#0B57D0"></span>{{ is_zh ? '经典蓝' : 'Material Blue' }}</button>
 								<button type="button" class="md3-color-option" data-color="teal"><span class="md3-color-swatch" style="background:#006A6A"></span>{{ is_zh ? '青绿' : 'Ocean Teal' }}</button>
 								<button type="button" class="md3-color-option" data-color="purple"><span class="md3-color-swatch" style="background:#6750A4"></span>{{ is_zh ? '紫罗兰' : 'Baseline Purple' }}</button>
 								<button type="button" class="md3-color-option" data-color="amber"><span class="md3-color-swatch" style="background:#AE4E00"></span>{{ is_zh ? '琥珀橙' : 'Warm Amber' }}</button>
