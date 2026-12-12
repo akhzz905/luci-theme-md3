@@ -16,7 +16,7 @@ A **Material Design 3 (MD3)** theme for modern OpenWrt LuCI.
 Run in the root directory of your OpenWrt source tree (make sure you have already run `./scripts/feeds update -a && ./scripts/feeds install -a`):
 
 ```bash
-git clone https://github.com/<your-username>/luci-theme-md3.git package/luci-theme-md3
+git clone https://github.com/akhzz905/luci-theme-md3.git package/luci-theme-md3
 ```
 
 Open `menuconfig` and select this theme:
