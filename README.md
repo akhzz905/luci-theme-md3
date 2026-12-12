@@ -16,7 +16,7 @@
 在 OpenWrt 源码根目录下执行（请先确保已运行过 `./scripts/feeds update -a && ./scripts/feeds install -a`）：
 
 ```bash
-git clone https://github.com/<你的用户名>/luci-theme-md3.git package/luci-theme-md3
+git clone https://github.com/akhzz905/luci-theme-md3.git package/luci-theme-md3
 ```
 
 随后运行配置菜单并选中本主题：
